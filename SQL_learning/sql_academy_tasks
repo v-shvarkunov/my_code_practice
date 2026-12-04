@@ -86,6 +86,15 @@ JOIN Pass_in_trip ON Trip.id = Pass_in_trip.trip
 JOIN Passenger ON Pass_in_trip.passenger = Passenger.id
 WHERE name = 'Bruce Willis';
 
+-- Задача № 15
+Выведите идентификатор пассажира Стив Мартин (Steve Martin) и дату и время его прилёта в Лондон (London).
+Поля в результирующей таблице: id time_in
+SELECT Passenger.id, Trip.time_in AS time_in
+FROM Passenger
+JOIN Pass_in_trip ON Passenger.id = Pass_in_trip.passenger 
+JOIN Trip ON Pass_in_trip.trip = Trip.id
+WHERE Passenger.name = 'Steve Martin' AND Trip.town_to = 'London';
+
 -- Задача № 139
 -- Страна считается большой, если:
 -- её площадь составляет не менее 3 миллионов км² (3000000), или
