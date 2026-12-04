@@ -77,6 +77,15 @@ SELECT
     ) AS count
 FROM Trip;
 
+-- Задача № 14
+В какие города летал Bruce Willis?
+Поля в результирующей таблице: town_to
+SELECT town_to
+FROM Trip 
+JOIN Pass_in_trip ON Trip.id = Pass_in_trip.trip
+JOIN Passenger ON Pass_in_trip.passenger = Passenger.id
+WHERE name = 'Bruce Willis';
+
 -- Задача № 139
 -- Страна считается большой, если:
 -- её площадь составляет не менее 3 миллионов км² (3000000), или
