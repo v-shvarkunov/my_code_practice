@@ -95,6 +95,16 @@ JOIN Pass_in_trip ON Passenger.id = Pass_in_trip.passenger
 JOIN Trip ON Pass_in_trip.trip = Trip.id
 WHERE Passenger.name = 'Steve Martin' AND Trip.town_to = 'London';
 
+-- Задача № 19
+Определить, кто из членов семьи покупал картошку (potato).
+Поля в результирующей таблице: status
+SELECT FamilyMembers.status
+FROM FamilyMembers
+JOIN payments ON familyMembers.member_id = payments.family_member
+JOIN goods ON Payments.good = Goods.good_id
+WHERE Goods.good_name = 'potato'
+GROUP BY FamilyMembers.status;
+
 -- Задача № 139
 -- Страна считается большой, если:
 -- её площадь составляет не менее 3 миллионов км² (3000000), или
